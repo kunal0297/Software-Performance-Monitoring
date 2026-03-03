@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "performance-monitoring-system"
+version = "0.1.0"
+description = "GSoC 2025 submission: performance monitoring framework for ATLAS CERN"
+dependencies = ["pandas", "numpy"]
+
+[project.optional-dependencies]
+dev     = ["pytest", "pytest-cov"]
+parquet = ["pyarrow"]
+viz     = ["plotly"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project.scripts]
+spm = "performance_monitoring_system.cli.main:main"
