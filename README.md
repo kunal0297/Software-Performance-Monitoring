@@ -6,17 +6,35 @@ Included here are the code, tests and basic documentation so reviewers can evalu
 
 ## Features
 
+### Core Detection
 - **Dynamic baselines** — Rolling window mean and standard deviation that adapt to legitimate software changes.
 - **EWMA smoothing** — Exponentially weighted averaging to reduce noise before thresholding.
 - **Z-score anomaly detection** — Identifies deviations using standard deviations.
 - **CUSUM detection** — Cumulative-sum methodology for persistent small shifts (selectable via `--detector`).
-- **CUSUM detection** — Cumulative sum charts to detect small persistent shifts; selectable via `--detector`.
 - **Consecutive-breach validation** — Enforces multiple alerts to eliminate false positives.
 - **Cooldown suppression** — Prevents alert storms during sustained degradation events.
-- **Layered module architecture** — Separate ingestion, baseline, detection, and alerting modules with clean statistics contracts.
-- **Pluggable data sources** — Abstract interface for synthetic and real metric feeds; change data pipeline code.
-- **CLI entry point** — Command-line tool with argparse.
-- **PySpark-compatible design** — Pure DataFrame operations allow backend substitution.
+
+### Intelligent Monitoring
+- **Adaptive Threshold System** — Self-adjusting thresholds based on historical data patterns
+- **Trend Detection** — Detects consistent increases/decreases over time
+- **Pattern Recognition** — Identifies recurring anomaly patterns (periodic spikes, sustained drift)
+- **Multi-metric Correlation** — Detects when multiple metrics show anomalies simultaneously
+- **Anomaly Severity Scoring** — Computes comprehensive severity scores using multiple factors
+
+### Real-time Alerting
+- **Webhook/Callback System** — HTTP webhook notifications with retry logic
+- **Alert Priority/Routing** — Rule-based routing with escalation policies
+- **Alert Enrichment** — Adds contextual information, possible causes, and recommended actions
+
+### Visualization & Monitoring
+- **Dashboard Generation** — HTML reports with Chart.js visualizations
+- **Continuous Monitoring Mode** — Real-time monitoring with pause/resume capability
+
+### Architecture
+- **Layered module architecture** — Separate ingestion, baseline, detection, intelligence, alerting, and reporting modules
+- **Pluggable data sources** — Abstract interface for synthetic and real metric feeds
+- **CLI entry point** — Command-line tool with argparse
+- **PySpark-compatible design** — Pure DataFrame operations allow backend substitution
 
 ## Project Structure
 
@@ -25,6 +43,7 @@ performance_monitoring_system/
 ├── ingestion/
 │   ├── base.py                  # Abstract DataSource interface
 │   ├── synthetic.py             # Configurable synthetic metric generator
+│   ├── file_source.py           # CSV/Parquet file support
 │   └── __init__.py
 ├── baseline/
 │   ├── rolling.py               # Rolling mean/std with min_periods=1
@@ -32,15 +51,30 @@ performance_monitoring_system/
 │   └── __init__.py
 ├── detection/
 │   ├── zscore.py                # Z-score thresholding with NaN guards
-│   ├── breach.py                # Consecutive-breach state machine
+│   ├── breach.py                 # Consecutive-breach state machine
+│   ├── cusum.py                 # CUSUM detection
+│   └── __init__.py
+├── intelligence/
+│   ├── adaptive_threshold.py    # Adaptive threshold management
+│   ├── trend.py                 # Trend detection
+│   ├── pattern.py               # Pattern recognition
+│   ├── correlation.py           # Multi-metric correlation
+│   ├── severity.py              # Severity scoring
 │   └── __init__.py
 ├── alerting/
 │   ├── models.py                # Alert dataclass
 │   ├── registry.py              # In-memory registry with JSON/CSV export
 │   ├── logger.py                # Structured logging via logging.Formatter
+│   ├── webhook.py               # Webhook/callback system
+│   ├── routing.py               # Alert routing with escalation
+│   ├── enrichment.py            # Alert enrichment with context
+│   └── __init__.py
+├── reporting/
+│   ├── dashboard.py             # HTML dashboard generation
 │   └── __init__.py
 ├── pipeline/
 │   ├── orchestrator.py          # Orchestration of all layers
+│   ├── continuous.py            # Continuous monitoring mode
 │   └── __init__.py
 ├── cli/
 │   ├── main.py                  # argparse entry point
@@ -52,6 +86,7 @@ performance_monitoring_system/
 │   ├── test_zscore.py           # Z-score tests
 │   ├── test_breach.py           # Breach logic tests
 │   ├── test_registry.py         # Registry tests
+│   ├── test_severity_thresholds.py
 │   └── __init__.py
 └── config.py                    # Central MonitoringConfig dataclass
 ```
@@ -60,7 +95,8 @@ performance_monitoring_system/
 
 **Python 3.9+** is required.
 
-```bash
+```
+bash
 git clone https://github.com/kunal0297/Software-Performance-Monitoring.git
 cd Software-Performance-Monitoring
 
@@ -79,13 +115,15 @@ pip install -e ".[dev]"
 
 ### Run with default settings
 
-```bash
+```
+bash
 python -m performance_monitoring_system.cli.main
 ```
 
 ### Run with custom parameters
 
-```bash
+```
+bash
 python -m performance_monitoring_system.cli.main --duration 500 --window 30 --z-threshold 2.5 --consecutive-n 2 --cooldown 15 --alpha 0.4 --seed 99 --output-dir ./my_output
 ```
 
@@ -128,7 +166,8 @@ Output files:
 
 ## Running Tests
 
-```bash
+```
+bash
 pytest performance_monitoring_system/tests/ -v
 ```
 
@@ -158,9 +197,17 @@ Z-score detection (z_score, flag)
         ↓
 Breach logic (consecutive, cooldown)
         ↓
+Intelligent Analysis (adaptive thresholds, trends, patterns, correlations)
+        ↓
+Alert Enrichment (context, causes, actions)
+        ↓
+Alert Routing (webhooks, escalation)
+        ↓
 Alert registry
         ↓
 JSON / CSV / Log export
+        ↓
+Dashboard Generation
 ```
 
 ## Design Constraints (PySpark Readiness)
