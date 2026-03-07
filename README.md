@@ -1,34 +1,35 @@
 # Software Performance Monitoring System
 
-A compact performance monitoring framework prepared as a Google Summer of Code submission. The code focuses on detecting software performance regressions (CPU, memory, event latency) and is written to fit into the ATLAS software monitoring workflow. It favors simple, DataFrame‑style transformations so it can be adapted for larger deployments (for example with Spark).
+This repository contains a prototype monitoring framework developed in preparation for the Google Summer of Code project "Automated Software Performance Monitoring for the ATLAS experiment".
 
-Included here are the code, tests and basic documentation so reviewers can evaluate functionality and suggested integration paths for ATLAS.
+The system detects performance regressions in scientific software pipelines by combining statistical baselines, anomaly detection algorithms, and alert routing mechanisms. The implementation is modular and DataFrame-oriented to remain compatible with large-scale data processing frameworks such as Apache Spark.
 
 ## Features
 
 ### Core Detection
-- **Dynamic baselines** — Rolling window mean and standard deviation that adapt to legitimate software changes.
-- **EWMA smoothing** — Exponentially weighted averaging to reduce noise before thresholding.
-- **Z-score anomaly detection** — Identifies deviations using standard deviations.
-- **CUSUM detection** — Cumulative-sum methodology for persistent small shifts (selectable via `--detector`).
-- **Consecutive-breach validation** — Enforces multiple alerts to eliminate false positives.
-- **Cooldown suppression** — Prevents alert storms during sustained degradation events.
+- Rolling baseline (mean/std)
+- EWMA smoothing
+- Z-score anomaly detection
+- CUSUM change-point detection
+- Consecutive breach validation
+- Cooldown suppression
 
 ### Intelligent Monitoring
-- **Adaptive Threshold System** — Self-adjusting thresholds based on historical data patterns
-- **Trend Detection** — Detects consistent increases/decreases over time
-- **Pattern Recognition** — Identifies recurring anomaly patterns (periodic spikes, sustained drift)
-- **Multi-metric Correlation** — Detects when multiple metrics show anomalies simultaneously
-- **Anomaly Severity Scoring** — Computes comprehensive severity scores using multiple factors
+- Adaptive threshold system
+- Trend detection
+- Pattern recognition
+- Multi-metric anomaly correlation
+- Severity scoring
 
-### Real-time Alerting
-- **Webhook/Callback System** — HTTP webhook notifications with retry logic
-- **Alert Priority/Routing** — Rule-based routing with escalation policies
-- **Alert Enrichment** — Adds contextual information, possible causes, and recommended actions
+### Alerting & Response
+- HTTP webhook notifications
+- Alert enrichment with contextual metadata
+- Alert routing with escalation policies
 
-### Visualization & Monitoring
-- **Dashboard Generation** — HTML reports with Chart.js visualizations
-- **Continuous Monitoring Mode** — Real-time monitoring with pause/resume capability
+### Visualization
+- HTML dashboard generation
+- Static metric plots
+- Continuous monitoring mode
 
 ### Architecture
 - **Layered module architecture** — Separate ingestion, baseline, detection, intelligence, alerting, and reporting modules
@@ -111,16 +112,26 @@ source venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-## Usage
+## Quick Start
 
-### Run with default settings
+Run the monitoring system with synthetic metrics:
 
 ```
 bash
 python -m performance_monitoring_system.cli.main
 ```
 
-### Run with custom parameters
+Run using real performance data:
+
+```
+bash
+python -m performance_monitoring_system.cli.main \
+    --data-file metrics.csv \
+    --metrics cpu_usage memory_usage event_latency \
+    --detector both
+```
+
+## Usage
 
 ```
 bash
