@@ -17,6 +17,13 @@ def main() -> None:
     parser.add_argument("--detector", type=str, choices=["zscore","cusum","both"], default=MonitoringConfig().detector_mode, help="Which detector(s) to run")
     parser.add_argument("--cusum-k", type=float, default=MonitoringConfig().cusum_k, help="CUSUM k (sensitivity)")
     parser.add_argument("--cusum-h", type=float, default=MonitoringConfig().cusum_h, help="CUSUM h (alarm threshold)")
+    # Synthetic data parameters
+    parser.add_argument("--drift-rate", type=float, default=MonitoringConfig().drift_rate, help="Rate of drift in the synthetic data")
+    parser.add_argument("--spike-probability", type=float, default=MonitoringConfig().spike_probability, help="Probability of a spike occurring in the data")
+    parser.add_argument("--spike-magnitude", type=float, default=MonitoringConfig().spike_magnitude, help="Magnitude of the spike when it occurs")
+    # Critical thresholds
+    parser.add_argument("--critical-z-threshold", type=float, default=MonitoringConfig().critical_z_threshold, help="Critical z-score threshold for severity")
+    parser.add_argument("--critical-cusum-threshold", type=float, default=MonitoringConfig().critical_cusum_threshold, help="Critical threshold for CUSUM-based severity")
     args = parser.parse_args()
     config = MonitoringConfig(
         duration=args.duration,
@@ -31,7 +38,12 @@ def main() -> None:
         metrics=args.metrics,
         detector_mode=args.detector,
         cusum_k=args.cusum_k,
-        cusum_h=args.cusum_h
+        cusum_h=args.cusum_h,
+        drift_rate=args.drift_rate,
+        spike_probability=args.spike_probability,
+        spike_magnitude=args.spike_magnitude,
+        critical_z_threshold=args.critical_z_threshold,
+        critical_cusum_threshold=args.critical_cusum_threshold
     )
     MonitoringPipeline(config).run()
 
