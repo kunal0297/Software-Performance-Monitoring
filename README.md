@@ -164,6 +164,29 @@ Output files:
 - `alerts.csv` — CSV with headers: metric,severity,timestamp,value,z_score
 - `alerts.log` — JSON-formatted log entries
 
+## Using Real Metric Data
+
+```bash
+python -m performance_monitoring_system.cli.main \
+  --data-file metrics.csv \
+  --metrics cpu_usage memory_usage event_latency \
+  --detector both \
+  --html-report
+```
+
+### Supported formats:
+
+- CSV
+- Parquet (requires pyarrow)
+
+### Required column:
+
+- `timestamp`
+
+### Optional metric columns:
+
+Defined via `--metrics`. By default, the system will auto-detect all numeric columns.
+
 ## Running Tests
 
 ```
