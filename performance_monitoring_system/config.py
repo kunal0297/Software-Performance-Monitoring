@@ -24,3 +24,4 @@ class MonitoringConfig:
     cusum_h: float = field(default=5.0, metadata={'doc': 'CUSUM threshold h (alarm multiplier).'})
     critical_z_threshold: float = field(default=4.0, metadata={'doc': 'Critical z-score threshold for severity.'})
     critical_cusum_threshold: float = field(default=1.0, metadata={'doc': 'Critical threshold for CUSUM-based severity.'})
+    html_report: bool = field(default=False, metadata={'doc': 'Generate HTML dashboard report.'})

@@ -24,6 +24,8 @@ def main() -> None:
     # Critical thresholds
     parser.add_argument("--critical-z-threshold", type=float, default=MonitoringConfig().critical_z_threshold, help="Critical z-score threshold for severity")
     parser.add_argument("--critical-cusum-threshold", type=float, default=MonitoringConfig().critical_cusum_threshold, help="Critical threshold for CUSUM-based severity")
+    # Output options
+    parser.add_argument("--html-report", action="store_true", default=False, help="Generate HTML dashboard report")
     args = parser.parse_args()
     config = MonitoringConfig(
         duration=args.duration,
@@ -43,7 +45,8 @@ def main() -> None:
         spike_probability=args.spike_probability,
         spike_magnitude=args.spike_magnitude,
         critical_z_threshold=args.critical_z_threshold,
-        critical_cusum_threshold=args.critical_cusum_threshold
+        critical_cusum_threshold=args.critical_cusum_threshold,
+        html_report=args.html_report
     )
     MonitoringPipeline(config).run()
 
