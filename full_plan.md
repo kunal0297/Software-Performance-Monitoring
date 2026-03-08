@@ -208,11 +208,4 @@ locust -f load_test.py --host=http://localhost:8000
 python -m pytest benchmarks/test_detection.py --benchmark-only
 ```
 
-## Quick Wins
-
-1. **Add numba to requirements.txt** - 10x speedup on numerical code
-2. **Use numpy vectorization** - Replace loops with array operations
-3. **Implement windowing efficiently** - Use deque for O(1) append
-4. **Cache computed baselines** - Don't recompute every iteration
-5. **Async I/O for webhooks** - Use aiohttp instead of requests
 
